@@ -14,6 +14,9 @@ Have you ever thought: "I wish my tasks could live in my bookmarks bar"? No? Wel
 
 This Chrome extension lets you create tasks that appear as bookmarks in your browser. Click a bookmark, and boom goes the dynamite! You see your task with notes and links. It's like having a to-do list that lives in your bookmarks. Simple, clean, and actually useful.
 
+### 🎬 See It In Action
+Check out this [demo on X/Twitter](https://x.com/rotudam/status/1992580943316414913) to see the extension in action!
+
 ---
 
 ## Why It's Awesome
