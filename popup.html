@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Bookmarks</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card-bg: #111111;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --field-bg: rgba(255, 255, 255, 0.03);
+      --field-border: rgba(255, 255, 255, 0.12);
+      --field-border-focus: rgba(255, 255, 255, 0.3);
+      --field-text: #f5f5f5;
+      --muted: #888888;
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.1);
+      --danger: #ff4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--field-text);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    label:first-of-type {
+      margin-top: 0;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--field-border);
+      background-color: var(--field-bg);
+      color: var(--field-text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    select {
+      padding-right: 32px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23888888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-position: calc(100% - 12px) center;
+      background-repeat: no-repeat;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: var(--field-border-focus);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--field-border-focus);
+      background-color: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    #saveBtn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 11px 16px;
+      border-radius: 6px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--field-text);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      letter-spacing: 0.01em;
+    }
+
+    #saveBtn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    #saveBtn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(255, 255, 255, 0.1);
+    }
+
+    #status {
+      margin-top: 12px;
+      min-height: 16px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+
+    #status.error {
+      color: var(--danger);
+    }
+
+    .hint-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .hint-row span {
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hint-key {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <label for="taskName">Task</label>
+    <input id="taskName" type="text" placeholder="ex. follow up on paperwork">
+
+    <label for="taskNotes">Notes</label>
+    <textarea id="taskNotes" placeholder="Quick notes for this task"></textarea>
+
+    <label for="taskUrl">Source link (optional)</label>
+    <input id="taskUrl" type="text" placeholder="empty = use current tab">
+
+    <label for="category">Category</label>
+    <select id="category">
+      <option value="">No category · bookmark bar</option>
+    </select>
+
+    <button id="saveBtn" type="button">
+      Save task
+    </button>
+
+    <div class="hint-row">
+      <span>
+        <span class="hint-key" id="comboSaveLabel">⌘+↵ / Ctrl+Enter</span> save ·
+        <span class="hint-key">Esc</span> close
+      </span>
+      <span><span class="hint-key" id="openShortcutLabel">⌘⇧K</span> open</span>
+    </div>
+
+    <div id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

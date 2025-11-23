@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card-bg: #111111;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f5;
+      --muted: #aaaaaa;
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.08);
+      --danger: #ff4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(255,255,255,0.06), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      padding: 24px 16px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px 24px 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea {
+      min-height: 160px;
+    }
+
+    .buttons {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      transition: all 0.15s ease;
+    }
+
+    #saveNotesBtn {
+      background: var(--text);
+      color: #000;
+      font-weight: 500;
+    }
+
+    #saveNotesBtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    #openSourceBtn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+    }
+
+    #openSourceBtn:hover:not(:disabled) {
+      border-color: rgba(255,255,255,0.3);
+      color: var(--text);
+      background: rgba(255,255,255,0.02);
+    }
+
+    #openSourceBtn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    #status.error {
+      color: var(--danger);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>Task note</span>
+      </div>
+
+      <div id="taskTitle" class="title">Loading task…</div>
+      <div id="taskMeta" class="meta"></div>
+
+      <div class="section-label">Notes</div>
+      <textarea
+        id="notesArea"
+        placeholder="Write or update your notes for this task..."></textarea>
+
+      <div class="section-label">Source link</div>
+      <input
+        id="sourceInput"
+        type="text"
+        placeholder="Add or update a source link">
+
+      <div class="buttons">
+        <button id="saveNotesBtn">Save changes (⌘S / Ctrl+S)</button>
+        <button id="openSourceBtn" type="button">Open source link</button>
+      </div>
+
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script src="task.js"></script>
+</body>
+</html>
